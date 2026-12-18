@@ -1,9 +1,9 @@
-<header class="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-canvas/85 px-3 backdrop-blur-md sm:px-4">
+<header class="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-surface/90 px-3 backdrop-blur-md sm:px-6">
     {{-- Mobile: drawer trigger. Desktop: rail collapse. --}}
     <button
         type="button"
         x-on:click="openDrawer()"
-        class="flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-subtle hover:text-ink md:hidden"
+        class="flex size-9 items-center justify-center rounded-xl text-muted transition-colors hover:bg-subtle hover:text-ink md:hidden"
         aria-label="Open navigation"
     >
         <x-icon name="menu" class="size-5" />
@@ -12,7 +12,7 @@
     <button
         type="button"
         x-on:click="toggleSidebar()"
-        class="hidden size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-subtle hover:text-ink md:flex"
+        class="hidden size-9 items-center justify-center rounded-xl text-muted transition-colors hover:bg-subtle hover:text-ink md:flex"
         :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
     >
         <x-icon name="panel-left" class="size-4" />
@@ -24,21 +24,21 @@
     <button
         type="button"
         x-on:click="$dispatch('palette:open')"
-        class="group ml-auto hidden h-9 w-64 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-left text-sm text-faint shadow-xs transition-colors hover:border-line-strong hover:text-muted sm:flex lg:w-80"
+        class="group ml-auto hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-canvas px-3 text-left text-xs text-muted transition-colors hover:border-line-strong hover:text-ink sm:flex lg:w-72"
     >
-        <x-icon name="search" class="size-4" />
-        <span class="flex-1 truncate">Search or jump to…</span>
+        <x-icon name="search" class="size-3.5" />
+        <span class="flex-1 truncate">Search sites, tasks...</span>
         <span class="flex items-center gap-0.5">
             <x-kbd>⌘</x-kbd>
             <x-kbd>K</x-kbd>
         </span>
     </button>
 
-    <div class="ml-auto flex items-center gap-1 sm:ml-2">
+    <div class="ml-auto flex items-center gap-1.5 sm:ml-2">
         <button
             type="button"
             x-on:click="$dispatch('palette:open')"
-            class="flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-subtle hover:text-ink sm:hidden"
+            class="flex size-9 items-center justify-center rounded-xl text-muted transition-colors hover:bg-subtle hover:text-ink sm:hidden"
             aria-label="Search"
         >
             <x-icon name="search" class="size-5" />
@@ -47,9 +47,9 @@
         @if ($quickCreate !== [])
             <x-dropdown align="right" width="w-52" label="Create new">
                 <x-slot:trigger>
-                    <span class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg bg-accent-solid px-2.5 text-sm font-medium text-accent-fg shadow-xs transition-colors hover:bg-accent-hover">
-                        <x-icon name="plus" class="size-4" />
-                        <span class="hidden sm:inline">New</span>
+                    <span class="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl bg-accent-solid px-3 text-xs font-medium text-accent-fg shadow-xs transition-colors hover:bg-accent-hover">
+                        <x-icon name="plus" class="size-3.5" />
+                        <span class="hidden sm:inline">Quick Create</span>
                         <x-icon name="chevron-down" class="size-3.5 opacity-70" />
                     </span>
                 </x-slot:trigger>

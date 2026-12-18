@@ -11,19 +11,18 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="min-h-screen text-[15px] text-ink">
+<body class="min-h-screen bg-canvas text-[15px] text-ink">
     <div class="relative flex min-h-screen items-center justify-center px-4 py-12">
-        <div class="pointer-events-none absolute inset-0 overflow-hidden">
-            <div class="absolute -top-24 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"></div>
-        </div>
-
         <div class="relative w-full max-w-md">
-            <div class="mb-8 text-center">
+            <div class="mb-8 flex flex-col items-center text-center">
+                <div class="mb-3 flex size-11 items-center justify-center rounded-2xl bg-ink font-mono text-sm font-semibold text-canvas shadow-xs">
+                    {{ mb_strtoupper(mb_substr($orgName, 0, 2)) }}
+                </div>
                 <h1 class="text-2xl font-semibold tracking-tight text-ink">{{ $orgName }}</h1>
-                <p class="mt-2 font-mono text-[11px] font-medium tracking-[0.2em] text-muted uppercase">Portfolio OS</p>
+                <p class="mt-1 text-xs font-medium text-muted">Portfolio Management System</p>
             </div>
 
-            <div class="rounded-2xl border border-line bg-surface/90 p-7 shadow-[0_20px_50px_-30px_rgba(20,23,31,0.35)] backdrop-blur">
+            <div class="rounded-3xl border border-line bg-surface p-7 shadow-xs sm:p-8">
                 {{ $slot }}
             </div>
         </div>

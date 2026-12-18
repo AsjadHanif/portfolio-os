@@ -1,4 +1,4 @@
-# Hostinger FTP packaging — produces app.zip + public.zip in deploy/dist/
+﻿# Hostinger FTP packaging — produces app.zip + public.zip in deploy/dist/
 # Does NOT upload. No live FTP. Local builds only.
 # Usage:  powershell -File deploy/package.ps1
 #         powershell -File deploy/package.ps1 -SkipBuild -DryRun
@@ -190,7 +190,7 @@ try {
     Step "Done"
     Get-Item $AppZip, $PublicZip | Format-Table Name, Length, FullName -AutoSize
     Write-Host ""
-    Write-Host "Next: see DEPLOYMENT.md — extract app.zip → laravel_app/, public.zip → public_html/"
+    Write-Host "Next: see DEPLOYMENT.md - extract app.zip -> laravel_app/, public.zip -> public_html/"
 }
 finally {
     if (Test-Path $Stage) {

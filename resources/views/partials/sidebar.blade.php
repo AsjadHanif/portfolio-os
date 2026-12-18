@@ -1,30 +1,30 @@
 <aside
-    class="sticky top-0 hidden h-svh shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 ease-out md:flex"
-    :class="collapsed ? 'w-[68px]' : 'w-[236px]'"
+    class="sticky top-0 hidden h-svh shrink-0 flex-col bg-canvas transition-[width] duration-200 ease-out md:flex"
+    :class="collapsed ? 'w-[72px]' : 'w-[244px]'"
 >
-    <div class="flex h-14 items-center gap-2.5 border-b border-line px-3">
-        <a href="{{ route('dashboard') }}" wire:navigate class="flex min-w-0 items-center gap-2.5 rounded-lg px-1 py-1">
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink font-mono text-[13px] font-medium text-canvas">
-                {{ mb_strtoupper(mb_substr($orgName, 0, 1)) }}
+    <div class="flex h-16 items-center gap-2.5 px-3.5">
+        <a href="{{ route('dashboard') }}" wire:navigate class="flex min-w-0 items-center gap-2.5 rounded-xl px-1 py-1">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-ink font-mono text-[12px] font-semibold text-canvas">
+                {{ mb_strtoupper(mb_substr($orgName, 0, 2)) }}
             </span>
             <span class="min-w-0" x-show="! collapsed" x-cloak>
                 <span class="block truncate text-sm font-semibold tracking-tight text-ink">{{ $orgName }}</span>
-                <span class="block font-mono text-[10px] tracking-[0.13em] text-faint uppercase">Portfolio OS</span>
+                <span class="block truncate text-[11px] text-muted">Portfolio Management System</span>
             </span>
         </a>
     </div>
 
-    <nav class="flex-1 overflow-y-auto px-2.5 py-3" aria-label="Main">
+    <nav class="flex-1 overflow-y-auto px-3 py-2" aria-label="Main">
         @foreach ($navGroups as $group)
-            <div class="{{ $loop->first ? '' : 'mt-4' }}">
+            <div class="{{ $loop->first ? '' : 'mt-5' }}">
                 @if ($group['label'])
-                    <p class="mb-1 px-2 font-mono text-[10px] tracking-[0.13em] text-faint uppercase" x-show="! collapsed" x-cloak>
+                    <p class="mb-1.5 px-2.5 text-[11px] font-medium text-faint" x-show="! collapsed" x-cloak>
                         {{ $group['label'] }}
                     </p>
                     <div class="mx-2 mb-2 h-px bg-line" x-show="collapsed" x-cloak></div>
                 @endif
 
-                <ul class="space-y-0.5">
+                <ul class="space-y-1">
                     @foreach ($group['items'] as $item)
                         <li>
                             <a
@@ -32,28 +32,24 @@
                                 wire:navigate
                                 @if ($item['active']) aria-current="page" @endif
                                 title="{{ $item['label'] }}"
-                                class="group relative flex items-center gap-2.5 rounded-lg px-2 nav-y text-sm transition-colors duration-150
+                                class="group relative flex items-center gap-2.5 rounded-xl px-2.5 nav-y text-sm transition-all duration-150
                                     {{ $item['active']
-                                        ? 'bg-subtle font-medium text-ink'
-                                        : 'text-muted hover:bg-subtle/70 hover:text-ink' }}"
+                                        ? 'border border-line bg-surface font-medium text-ink shadow-xs'
+                                        : 'border border-transparent text-muted hover:bg-surface/70 hover:text-ink' }}"
                                 :class="collapsed ? 'justify-center' : ''"
                             >
-                                @if ($item['active'])
-                                    <span class="absolute inset-y-1.5 left-0 w-0.5 rounded-r-full bg-accent-solid" aria-hidden="true"></span>
-                                @endif
-
-                                <x-icon :name="$item['icon']" class="size-4 shrink-0 {{ $item['active'] ? 'text-accent' : 'text-faint group-hover:text-muted' }}" />
+                                <x-icon :name="$item['icon']" class="size-4 shrink-0 {{ $item['active'] ? 'text-ink' : 'text-faint group-hover:text-ink' }}" />
 
                                 <span class="min-w-0 flex-1 truncate" x-show="! collapsed" x-cloak>{{ $item['label'] }}</span>
                                 <span class="sr-only" x-show="collapsed">{{ $item['label'] }}</span>
 
                                 @if (($item['badge'] ?? 0) > 0)
                                     <span
-                                        class="shrink-0 rounded-md bg-accent-soft px-1.5 font-mono text-[10px] font-medium text-accent tabular-nums"
+                                        class="shrink-0 rounded-full bg-ink px-1.5 font-mono text-[10px] font-medium text-canvas tabular-nums"
                                         x-show="! collapsed"
                                         x-cloak
                                     >{{ $item['badge'] }}</span>
-                                    <span class="absolute top-1 right-1 size-1.5 rounded-full bg-accent-solid" x-show="collapsed" x-cloak></span>
+                                    <span class="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-ink" x-show="collapsed" x-cloak></span>
                                 @endif
                             </a>
                         </li>

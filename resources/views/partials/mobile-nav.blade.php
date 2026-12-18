@@ -30,12 +30,12 @@
         >
             <div class="flex h-14 items-center justify-between border-b border-line px-3">
                 <div class="flex min-w-0 items-center gap-2.5">
-                    <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink font-mono text-[13px] font-medium text-canvas">
-                        {{ mb_strtoupper(mb_substr($orgName, 0, 1)) }}
+                    <span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-ink font-mono text-[12px] font-semibold text-canvas">
+                        {{ mb_strtoupper(mb_substr($orgName, 0, 2)) }}
                     </span>
                     <span class="min-w-0">
                         <span class="block truncate text-sm font-semibold tracking-tight">{{ $orgName }}</span>
-                        <span class="block font-mono text-[10px] tracking-[0.13em] text-faint uppercase">Portfolio OS</span>
+                        <span class="block truncate text-[11px] text-muted">Portfolio Management System</span>
                     </span>
                 </div>
                 <button

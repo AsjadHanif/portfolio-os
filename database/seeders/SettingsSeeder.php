@@ -12,7 +12,7 @@ class SettingsSeeder extends Seeder
     public function run(): void
     {
         $defaults = [
-            'org_name' => ['value' => config('app.name', 'Portfolio OS')],
+            'org_name' => ['value' => config('app.name', 'AH-PMS')],
             'base_currency' => ['value' => strtoupper((string) config('money.base.code', 'USD'))],
             'currency_symbol' => ['value' => (string) config('money.base.symbol', '')],
             'display_timezone' => ['value' => (string) config('app.display_timezone', 'UTC')],

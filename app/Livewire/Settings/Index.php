@@ -40,7 +40,7 @@ class Index extends Component
     {
         abort_unless(Auth::user()?->hasPermission('settings.view'), 403);
 
-        $this->org_name = (string) AppSettings::get('org_name', config('app.name', 'Portfolio OS'));
+        $this->org_name = (string) AppSettings::get('org_name', config('app.name', 'AH-PMS'));
         $this->base_currency = Currency::code();
         $this->currency_symbol = Currency::symbol();
         $this->display_timezone = DisplayTimezone::name();

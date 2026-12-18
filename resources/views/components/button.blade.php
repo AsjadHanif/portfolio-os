@@ -10,7 +10,7 @@
 ])
 
 @php
-    $base = 'group/btn relative inline-flex select-none items-center justify-center gap-1.5 rounded-lg font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150 ease-out disabled:pointer-events-none disabled:opacity-45';
+    $base = 'group/btn relative inline-flex select-none items-center justify-center gap-1.5 rounded-xl font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150 ease-out disabled:pointer-events-none disabled:opacity-45';
 
     $variants = [
         'primary' => 'bg-accent-solid text-accent-fg shadow-xs hover:bg-accent-hover active:bg-accent-hover',

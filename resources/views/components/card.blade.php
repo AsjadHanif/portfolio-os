@@ -19,7 +19,7 @@
     $hasHeader = $title || $subtitle || $actions;
 @endphp
 
-<section {{ $attributes->merge(['class' => 'min-w-0 rounded-xl border border-line bg-surface shadow-xs']) }}>
+<section {{ $attributes->merge(['class' => 'min-w-0 rounded-2xl border border-line bg-surface']) }}>
     @if ($hasHeader)
         <header class="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-6">
             <div class="min-w-0">

@@ -58,18 +58,20 @@
     >
         @include('partials.sidebar', ['navGroups' => $navGroups, 'orgName' => $orgName])
 
-        <div class="flex min-w-0 flex-1 flex-col">
-            @include('partials.topbar', [
-                'orgName' => $orgName,
-                'quickCreate' => $quickCreate,
-                'approvalCount' => $approvalCount,
-            ])
+        <div class="flex min-w-0 flex-1 flex-col md:p-3 md:pl-0">
+            <div class="flex min-w-0 flex-1 flex-col bg-surface md:rounded-3xl md:border md:border-line md:shadow-xs overflow-hidden">
+                @include('partials.topbar', [
+                    'orgName' => $orgName,
+                    'quickCreate' => $quickCreate,
+                    'approvalCount' => $approvalCount,
+                ])
 
-            <main id="main" class="flex-1 px-4 pt-6 pb-28 sm:px-6 sm:pb-12 lg:px-8">
-                <div class="mx-auto w-full max-w-[1200px]">
-                    {{ $slot }}
-                </div>
-            </main>
+                <main id="main" class="flex-1 px-4 pt-6 pb-28 sm:px-6 sm:pb-12 lg:px-8">
+                    <div class="mx-auto w-full max-w-[1200px]">
+                        {{ $slot }}
+                    </div>
+                </main>
+            </div>
         </div>
     </div>
 
